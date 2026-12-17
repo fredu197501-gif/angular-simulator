@@ -1,1 +1,66 @@
-<h1 style="display: flex; justify-content: center; font-family: sans-serif;">NGX SIMULATOR</h1>
+<header class="header">
+  <div class="header-container">
+    <a class="logo">
+      <img src="/images/logo-mountains.svg" alt="" class="logo__icon" />
+      <span class="logo__name">{{ companyName }}</span>
+    </a>
+    <nav class="semibold fs-18 white-text flex gap-10">
+      <a>Главная</a>
+      <a>Про гида</a>
+      <a>Программа тура</a>
+      <a>Стоимость</a>
+      <a>Блог</a>
+      <a>Контакты</a>
+    </nav>
+    <button class="button-consultation">
+      <span>Консультация</span>
+    </button>
+  </div>
+</header>
+
+<section class="banner">
+  <div class="container">
+    <div class="banner-title">
+      <h1 class="title">Насладись прогулкой в горах с&nbsp;командой единомышленников</h1>
+    </div>
+
+    <form class="tour-search" action="/search" method="get">
+      <div class="filters-bar">
+        <div class="dropdowns-search__fields">
+          <label for="location" class="dropdowns-search__label">Локация для тура</label>
+          <div class="dropdowns-search__control">
+            <select id="location" name="location" class="dropdowns-search__select">
+              <option value="" disabled selected>выберите из списка</option>
+              <option value="bishkek">Бишкек</option>
+              <option value="almaty">Алматы</option>
+              <option value="tashkent">Ташкент</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="dropdowns-search__fields">
+          <label for="date" class="dropdowns-search__label dropdowns-search__label--date">Дата похода</label>
+          <div class="dropdowns-search__control">
+            <input type="text" id="date" name="date" class="dropdowns-search__input" placeholder="укажите дату"
+              onfocus="this.type='date'" onblur="if(!this.value) this.type='text'" />
+          </div>
+        </div>
+
+        <div class="dropdowns-search__fields">
+          <label for="participants" class="dropdowns-search__label">Участники</label>
+          <div class="dropdowns-search__control">
+            <select id="participants" name="participants" class="dropdowns-search__select">
+              <option value="" disabled selected>выберите из списка</option>
+              <option value="1">1 человек</option>
+              <option value="2">2 человека</option>
+              <option value="3">3 человека</option>
+              <option value="4">4 человека</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="dropdowns-search__submit">Найти программу</button>
+      </div>
+    </form>
+  </div>
+</section>
