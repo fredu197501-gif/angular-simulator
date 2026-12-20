@@ -110,10 +110,15 @@ header {
   }
 
   .dropdowns-search__fields {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 8px;
     width: 270px;
+  }
+
+  .dropdowns-search__control {
+    min-height: 24px;
   }
 
   .dropdowns-search__label {
@@ -128,6 +133,7 @@ header {
     color: var(--universal-color);
     font-size: 16px;
     font-weight: 700;
+    pointer-events: none;
   }
 
   .dropdowns-search__label::after {
@@ -147,8 +153,13 @@ header {
 
   .dropdowns-search__select,
   .dropdowns-search__input {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    line-height: 24px;
+    cursor: pointer;
     width: 100%;
-    padding: 0 4px;
+    padding: 60px 4px 0;
     background: transparent;
     border: none;
     outline: none;
@@ -171,6 +182,7 @@ header {
 
   .dropdowns-search__select option {
     color: #000;
+    background: #fff;
   }
 
   .dropdowns-search__submit {
