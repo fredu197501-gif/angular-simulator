@@ -25,7 +25,7 @@ export class LocalStorageDataSource<T> implements DataSource<T> {
   constructor(private readonly key: string) { }
 
   load(): T[] {
-    const json = localStorage.getItem(this.key);
+    const json: string | null = localStorage.getItem(this.key);
     return json ? (JSON.parse(json) as T[]) : [];
   }
 
@@ -43,7 +43,8 @@ export class Collection<T> {
 
   //получить определенный элемент коллекции
   get(index: number): T | undefined {
-    return this.source.load()[index];
+    const items: T[] = this.source.load();
+    return items[index];
   }
 
   //очистить коллекцию
@@ -53,7 +54,7 @@ export class Collection<T> {
 
   //удалить определенный элемент коллекции
   remove(index: number): boolean {
-    const items = this.source.load();
+    const items: T[] = this.source.load();
     if (!this.hasIndex(items, index)) return false;
     items.splice(index, 1);
     this.source.save(items);
@@ -61,10 +62,10 @@ export class Collection<T> {
   }
 
   //заменить определенный элемент коллекции
-  replace(index: number, newitem: T): boolean {
-    const items = this.source.load();
+  replace(index: number, newItem: T): boolean {
+    const items: T[] = this.source.load();
     if (!this.hasIndex(items, index)) return false;
-    items[index] = newitem;
+    items[index] = newItem;
     this.source.save(items);
     return true;
   }
