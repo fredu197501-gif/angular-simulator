@@ -1,0 +1,59 @@
+@use './fonts/nunito-sans/fonts';
+@use './normalize';
+
+* {
+  font-family: 'Nunito Sans';
+}
+
+.first-header {
+  display: block;
+  width: 1920px;
+}
+
+:root {
+  --primary-color: #18121E;
+  --secondary-color: #F2BE22;
+  --universal-color: #FDFDFD;
+}
+
+.fs-14 {
+  font-size: 14px;
+}
+
+.fs-16 {
+  font-size: 16px;
+}
+
+.fs-18 {
+  font-size: 18px;
+}
+
+.fs-20 {
+  font-size: 20px;
+}
+
+.bold {
+  font-weight: 700;
+}
+
+.semi-bold {
+  font-weight: 600;
+}
+
+.white-text {
+  color: var(--universal-color);
+}
+
+.flex {
+  display: flex;
+}
+
+.gap-10 {
+  gap: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
